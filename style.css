@@ -1,0 +1,344 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #241526, #43233f, #241526);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 34px;
+    color: #f5b5d0;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e8c9dc;
+    font-size: 14px;
+}
+
+.welcome-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(245,181,208,0.25);
+    border-radius: 24px;
+    padding: 30px 22px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.welcome-card h2 {
+    color: #f5b5d0;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #e8c9dc;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #704766;
+    border-radius: 12px;
+    background: #352238;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input::placeholder {
+    color: #c3a4ba;
+}
+
+input:focus {
+    border-color: #ec72aa;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ec72aa, #d94d91);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 8px;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#answer-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#answer-options button {
+    background: #F5B5D0;
+    color: #3B233B;
+    border: 2px solid #EC72AA;
+}
+
+#answer-options button.selected {
+    background: #F8D7E5 !important;
+    color: #3B233B !important;
+    border: 2px solid #F8D7E5 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+#next-btn {
+    background: #F9E9F0 !important;
+    color: #3B233B !important;
+    border: 2px solid #EC72AA !important;
+    margin-top: 20px;
+}
+
+#next-btn:disabled {
+    background: #E8DDE2 !important;
+    color: #8A7884 !important;
+    border-color: #D8C5D0 !important;
+    opacity: 0.8;
+}
+
+footer {
+    margin-top: 30px;
+    color: #b99bb1;
+    font-size: 12px;
+}
+
+/* SONUÇ EKRANI */
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    background: rgba(245, 181, 208, 0.10);
+    border: 1px solid rgba(245, 181, 208, 0.25);
+    border-radius: 16px;
+    padding: 16px 5px;
+}
+
+.stat-box h3 {
+    color: #F5B5D0;
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.stat-box p {
+    color: #E8C9DC;
+    font-size: 12px;
+    margin: 0;
+}
+
+.review-title {
+    color: #F5B5D0;
+    margin: 30px 0 15px;
+    font-size: 21px;
+}
+
+#answer-review {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.answer-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 181, 208, 0.20);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+.answer-box h4 {
+    color: #F5B5D0;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.answer-box p {
+    color: #E8C9DC;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.answer-box p:last-child {
+    color: #F5B5D0;
+    font-weight: bold;
+}
+
+/* DOĞRU CEVAPLAR */
+.answer-box:has(p:last-child:first-child) {
+    border-color: #62C99A;
+}
+
+/* SONUÇ EKRANI KAYDIRMA */
+#result-screen {
+    max-height: 75vh;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+/* LİDERLİK TABLOSU */
+
+.leaderboard-card {
+    margin-top: 25px;
+}
+
+#leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.leaderboard-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 13px;
+    background: rgba(245, 181, 208, 0.10);
+    border: 1px solid rgba(245, 181, 208, 0.20);
+    border-radius: 12px;
+    color: #F9E9F0;
+}
+
+.leaderboard-rank {
+    color: #F5B5D0;
+    font-weight: bold;
+    min-width: 22px;
+}
+
+.leaderboard-name {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-points {
+    color: #F5B5D0;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* GELİŞMİŞ LİDERLİK TABLOSU */
+
+.leaderboard-card {
+    margin-top: 25px;
+}
+
+.leaderboard-card h2 {
+    color: #F5B5D0;
+    margin-bottom: 8px;
+}
+
+#leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 12px;
+    background: rgba(245, 181, 208, 0.08);
+    border: 1px solid rgba(245, 181, 208, 0.18);
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.leaderboard-rank {
+    color: #F5B5D0;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.leaderboard-name {
+    color: #F9E9F0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.leaderboard-points {
+    color: #F5B5D0;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* İLK ÜÇ SIRA */
+
+.leaderboard-row:nth-child(1) {
+    background: rgba(255, 215, 120, 0.12);
+    border-color: rgba(255, 215, 120, 0.45);
+}
+
+.leaderboard-row:nth-child(1) .leaderboard-rank {
+    color: #FFD778;
+}
+
+.leaderboard-row:nth-child(2) {
+    background: rgba(210, 210, 220, 0.10);
+    border-color: rgba(210, 210, 220, 0.35);
+}
+
+.leaderboard-row:nth-child(2) .leaderboard-rank {
+    color: #D8D8E0;
+}
+
+.leaderboard-row:nth-child(3) {
+    background: rgba(205, 145, 105, 0.10);
+    border-color: rgba(205, 145, 105, 0.35);
+}
+
+.leaderboard-row:nth-child(3) .leaderboard-rank {
+    color: #D9A17D;
+}
+
+#refresh-leaderboard {
+    width: 100%;
+    margin-top: 8px;
+}

@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Friendship Test</h1>
+            <p>Gerçekten ne kadar tanıyorsun?</p>
+        </header>
+
+        <!-- ANA EKRAN -->
+        <main id="home-screen">
+
+            <div class="welcome-card">
+                <h2>Arkadaşlığını Test Et!</h2>
+
+                <p>
+                    Bakalım beni ne kadar iyi tanıyorsun?
+                    Soruları cevapla ve liderlik tablosunda
+                    yerini al.
+                </p>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="İsmini gir..."
+                    maxlength="20"
+                    autocomplete="off"
+                >
+
+                <button id="start-btn">Teste Başla</button>
+            </div>
+
+            <!-- LİDERLİK TABLOSU -->
+            <div class="welcome-card leaderboard-card">
+                <h2>Liderlik Tablosu</h2>
+                <p>En başarılı arkadaşlar</p>
+
+                <div id="leaderboard-list">
+                    Yükleniyor...
+                </div>
+
+                <button id="refresh-leaderboard">
+                    Yenile
+                </button>
+            </div>
+
+        </main>
+
+        <!-- SORU EKRANI -->
+        <main id="quiz-screen" style="display:none;">
+            <div class="welcome-card">
+                <p id="question-number">Soru 1 / 20</p>
+                <h2 id="question-text"></h2>
+                <div id="answer-options"></div>
+                <button id="next-btn" disabled>Sonraki Soru</button>
+            </div>
+        </main>
+
+        <!-- SONUÇ EKRANI -->
+        <main id="result-screen" style="display:none;">
+            <div class="welcome-card">
+                <h2>Test Tamamlandı!</h2>
+                <p id="result-text"></p>
+
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <h3 id="correct-count">0</h3>
+                        <p>Doğru</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 id="wrong-count">0</h3>
+                        <p>Yanlış</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <h3 id="success-rate">%0</h3>
+                        <p>Başarı</p>
+                    </div>
+                </div>
+
+                <h3 class="review-title">Cevapların</h3>
+                <div id="answer-review"></div>
+
+                <button onclick="location.reload()">Tekrar Dene</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Friendship Test © 2026</p>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+.leaderboard-row:nth-child(1) .leaderboard-rank {
+    color: #FFD700;
+    font-size: 22px;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+}
+
