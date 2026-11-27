@@ -342,3 +342,9 @@ footer {
     width: 100%;
     margin-top: 8px;
 }
+.leaderboard-row:nth-child(1) .leaderboard-rank {
+    color: #FFD700 !important;
+    font-size: 22px;
+    font-weight: 900;
+    
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
