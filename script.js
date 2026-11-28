@@ -1,300 +1,259 @@
 
-const SUPABASE_URL = "https://njkkitvrbhjopofcscxf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3lINMdcMmQXZtDQz-w_CUQ_pEj9rzyK";
-
-let supabaseClient = null;
-
-if (window.supabase) {
-    supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-}
-
-// SORULAR
 const questions = [
-    { question: "En sevdiğim renk nedir?", options: ["Mavi", "Siyah", "Kırmızı", "Yeşil"], answer: "Siyah" },
-    { question: "En sevdiğim yemek nedir?", options: ["Hamburger", "Pizza", "Lazanya", "Mantı"], answer: "Lazanya" },
-    { question: "En sevdiğim içecek nedir?", options: ["Ayran", "Kola", "Kahve", "Soğuk çay"], answer: "Kola" },
-    { question: "En sevdiğim mevsim hangisidir?", options: ["Kış", "İlkbahar", "Yaz", "Sonbahar"], answer: "Yaz" },
-    { question: "En sevdiğim müzik türü nedir?", options: ["Rock", "Rap", "Pop", "Caz"], answer: "Pop" },
-    { question: "Sabah insanı mıyım, gece insanı mı?", options: ["Gece insanı", "Sabah insanı"], answer: "Sabah insanı" },
-    { question: "Tatilde denizi mi, havuzu mu tercih ederim?", options: ["Havuz", "Deniz"], answer: "Deniz" },
-    { question: "En büyük korkum nedir?", options: ["Karanlık", "Böcekler", "Yükseklik", "Yalnız kalmak"], answer: "Yükseklik" },
-    { question: "Boş zamanlarımda en çok ne yaparım?", options: ["Film izlemek", "Kitap okumak", "Satranç", "Video oyunu oynamak"], answer: "Satranç" },
-    { question: "Bir günlüğüne hangi ülkeye gitmek isterim?", options: ["İtalya", "Almanya", "Romanya", "Japonya"], answer: "Romanya" },
-    { question: "Bir tartışmada benim için hangisi daha önemlidir?", options: ["Haklı çıkmak", "Anlaşılmak", "Karşı tarafı ikna etmek", "Konuyu kapatmak"], answer: "Haklı çıkmak" },
-    { question: "Bir insandan en hızlı soğuma sebebim ne olabilir?", options: ["İkiyüzlülük", "İlgisizlik", "Sürekli yalan söylemesi", "Kendini üstün görmesi"], answer: "Kendini üstün görmesi" },
-    { question: "Hayatımda değiştirmek istediğim en belirgin özelliğim hangisi?", options: ["Fazla düşünmek", "Çabuk sinirlenmek", "Alıngan olmak", "Ertelemek"], answer: "Alıngan olmak" },
-    { question: "Bir konuda başarısız olursam genellikle nasıl davranırım?", options: ["Tekrar denerim", "Bir süre uzaklaşırım", "Kendime kızarım", "Başka bir yol ararım"], answer: "Bir süre uzaklaşırım" },
-    { question: "Benim için ideal bir gün nasıl geçer?", options: ["Arkadaşlarla dışarıda", "Evde sakin bir şekilde", "Yeni bir yer keşfederek", "Plansız ve spontane"], answer: "Evde sakin bir şekilde" },
-    { question: "İnsanlarda en çok hangi özelliğe değer veririm?", options: ["Sadakat", "Dürüstlük", "Mizah anlayışı", "Zekâ"], answer: "Sadakat" },
-    { question: "Geçmişe dönme şansım olsa neyi değiştirmek isterdim?", options: ["Verdiğim bir kararı", "Kaçırdığım bir fırsatı", "Tanıdığım bir insanı", "Hepsini"], answer: "Hepsini" },
-    { question: "Beni en iyi hangi cümle anlatır?", options: ["Dışarıdan sakin, içeriden karmaşık", "Fazla düşünen, az konuşan", "Duygularını belli etmeyen", "Her şeyi kafasına takan"], answer: "Her şeyi kafasına takan" },
-    { question: "Bir arkadaşım bana ciddi bir hata yaptığında ne beklerim?", options: ["Özür dilemesini", "Hatasını telafi etmesini", "Açıkça dürüst olmasını", "Bir daha tekrarlamamasını"], answer: "Özür dilemesini" },
-    { question: "Gelecekle ilgili beni en çok düşündüren konu hangisidir?", options: ["Meslek ve kariyer", "Maddi özgürlük", "Aile ve ilişkiler", "Hayatta istediğim yere gelememek"], answer: "Aile ve ilişkiler" }
+    {
+        question: "En sevdiğim dizi nedir?",
+        options: ["Leyla ile Mecnun", "Avrupa Yakası", "Kardeş Payı", "Ezel"],
+        answer: "Leyla ile Mecnun"
+    },
+    {
+        question: "Uğurlu sayım nedir?",
+        options: ["7", "11", "19", "21"],
+        answer: "19"
+    },
+    {
+        question: "En sevmediğim film türü nedir?",
+        options: ["Komedi", "Romantik", "Korku", "Bilim kurgu"],
+        answer: "Korku"
+    },
+    {
+        question: "En sevdiğim yemek nedir?",
+        options: ["Pizza", "Lazanya", "Hamburger", "Mantı"],
+        answer: "Lazanya"
+    },
+    {
+        question: "Futboldan sonra en çok ilgilendiğim spor dalı nedir?",
+        options: ["Basketbol", "Voleybol", "Tenis", "Hentbol"],
+        answer: "Hentbol"
+    },
+    {
+        question: "En sevdiğim hayvan nedir?",
+        options: ["Kedi", "Köpek", "Koala", "Panda"],
+        answer: "Koala"
+    },
+    {
+        question: "En sevdiğim Türk filmi nedir?",
+        options: ["Ayla", "Ölümlü Dünya", "Düğün Dernek", "A.R.O.G."],
+        answer: "Ölümlü Dünya"
+    },
+    {
+        question: "En sevmediğim ders hangisidir?",
+        options: ["Matematik", "Fizik", "Kimya", "Coğrafya"],
+        answer: "Fizik"
+    },
+    {
+        question: "Bir günlüğüne hangi ülkede yaşamak isterim?",
+        options: ["İtalya", "Romanya", "Almanya", "İspanya"],
+        answer: "Romanya"
+    },
+    {
+        question: "En sevdiğim müzik grubu hangisidir?",
+        options: ["Duman", "Gripin", "maNga", "Mor ve Ötesi"],
+        answer: "Gripin"
+    },
+    {
+        question: "En sevdiğim renk nedir?",
+        options: ["Mavi", "Siyah", "Kırmızı", "Yeşil"],
+        answer: "Siyah"
+    },
+    {
+        question: "En sevdiğim mobil oyun nedir?",
+        options: ["Clash Royale", "PUBG Mobile", "The Sims", "Brawl Stars"],
+        answer: "The Sims"
+    },
+    {
+        question: "En çok neden korkarım?",
+        options: ["Karanlık", "Yükseklik", "Yalnızlık", "Böcekler"],
+        answer: "Yükseklik"
+    },
+    {
+        question: "En sevdiğim tatlı nedir?",
+        options: ["Tiramisu", "Baklava", "Kadife Tatlısı", "Sütlaç"],
+        answer: "Kadife Tatlısı"
+    },
+    {
+        question: "En sevmediğim renk nedir?",
+        options: ["Mor", "Sarı", "Turuncu", "Yeşil"],
+        answer: "Mor"
+    },
+    {
+        question: "Küçükken olmak istediğim meslek neydi?",
+        options: ["Hakimlik", "Polislik", "Mühendislik", "Doktorluk"],
+        answer: "Hakimlik"
+    },
+    {
+        question: "Telefonumda en çok hangi uygulamayı kullanırım?",
+        options: ["TikTok", "Instagram", "YouTube", "WhatsApp"],
+        answer: "Instagram"
+    },
+    {
+        question: "En sevdiğim mevsim hangisidir?",
+        options: ["İlkbahar", "Yaz", "Sonbahar", "Kış"],
+        answer: "Yaz"
+    },
+    {
+        question: "En sevdiğim sitcom hangisidir?",
+        options: ["Friends", "The Office", "HIMYM", "Brooklyn Nine-Nine"],
+        answer: "HIMYM"
+    },
+    {
+        question: "Bir günlüğüne istediğim yerde yaşama hakkım olsa nereyi seçerim?",
+        options: ["İstanbul", "Ankara", "İzmir", "Antalya"],
+        answer: "Ankara"
+    },
+    {
+        question: "En sevdiğim fast food nedir?",
+        options: ["McDonald's", "Burger King", "Popeyes", "KFC"],
+        answer: "Popeyes"
+    },
+    {
+        question: "Sabah insanı mıyım, gece insanı mı?",
+        options: ["Sabah insanı", "Gece insanı", "İkisi de", "Hiçbiri"],
+        answer: "Sabah insanı"
+    },
+    {
+        question: "En sevdiğim müzik türü nedir?",
+        options: ["Rock", "Pop", "Rap", "Arabesk"],
+        answer: "Pop"
+    },
+    {
+        question: "Tokatlı olmasam nereli olmak isterdim?",
+        options: ["İzmir", "Trabzon", "İstanbul", "Antalya"],
+        answer: "Trabzon"
+    },
+    {
+        question: "En sevdiğim içecek nedir?",
+        options: ["Ayran", "Kola", "Çay", "Meyve suyu"],
+        answer: "Kola"
+    },
+    {
+        question: "Hobim nedir?",
+        options: ["Kitap okumak", "Satranç", "Resim yapmak", "Yüzmek"],
+        answer: "Satranç"
+    },
+    {
+        question: "En sevdiğim konsol veya bilgisayar oyunu nedir?",
+        options: ["GTA V", "Minecraft", "EA FC", "Valorant"],
+        answer: "EA FC"
+    },
+    {
+        question: "En sevdiğim meyve nedir?",
+        options: ["Muz", "Çilek", "Elma", "Karpuz"],
+        answer: "Çilek"
+    },
+    {
+        question: "Deniz mi, havuz mu?",
+        options: ["Deniz", "Havuz", "İkisi de", "Hiçbiri"],
+        answer: "Deniz"
+    },
+    {
+        question: "Geçmişimde neyi değiştirmek isterdim?",
+        options: ["Bazı kararlarımı", "Bazı insanları", "Hiçbir şeyi", "Hepsini"],
+        answer: "Hepsini"
+    },
+    {
+        question: "Benim için ideal gün nasıldır?",
+        options: ["Dışarıda gezmek", "Arkadaşlarla vakit geçirmek", "Evde sakin bir şekilde", "Seyahat etmek"],
+        answer: "Evde sakin bir şekilde"
+    },
+    {
+        question: "Bir arkadaşım ciddi bir hata yaptığında ne yapmasını beklerim?",
+        options: ["Beni aramasını", "Özür dilemesini", "Hediye almasını", "Hiçbir şey yapmamasını"],
+        answer: "Özür dilemesini"
+    },
+    {
+        question: "Gelecekle ilgili en büyük endişem nedir?",
+        options: ["İş hayatı", "Maddi durum", "Aile ve ilişkiler", "Eğitim"],
+        answer: "Aile ve ilişkiler"
+    },
+    {
+        question: "En sık kullandığım kelime nedir?",
+        options: ["Aynen", "Olabilir", "Kesinlikle", "Neyse"],
+        answer: "Olabilir"
+    },
+    {
+        question: "En sevmediğim içecek nedir?",
+        options: ["Çay", "Kahve", "Ayran", "Kola"],
+        answer: "Kahve"
+    },
+    {
+        question: "Kahvaltıda en sevdiğim şey nedir?",
+        options: ["Peynir", "Zeytin", "Yumurta", "Bal"],
+        answer: "Yumurta"
+    },
+    {
+        question: "En sevdiğim baharat nedir?",
+        options: ["Pul biber", "Nane", "Kekik", "Kimyon"],
+        answer: "Kekik"
+    }
 ];
 
-// KARIŞTIRMA FONKSİYONU
-function shuffle(items) {
-    const result = items.slice();
 
-    for (let i = result.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = result[i];
-        result[i] = result[j];
-        result[j] = temp;
-    }
+28 Kas 2026 Cmt 01:29 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+Alıntılanan metni gizle
+https://friendship-test1.vercel.app/
 
-    return result;
+28 Kas 2026 Cmt 01:20 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+.leaderboard-row:nth-child(1) .leaderboard-rank {
+    color: #FFD700 !important;
+    font-size: 22px;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
 }
 
-const shuffledQuestions = shuffle(questions);
+28 Kas 2026 Cmt 00:08 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+sb_publishable_3lINMdcMmQXZtDQz-w_CUQ_pEj9rzyK
 
-let currentQuestion = 0;
-let score = 0;
-let selectedAnswer = null;
-let username = "";
-let userAnswers = [];
+27 Kas 2026 Cum 23:54 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
 
-// HTML ELEMANLARI
-const homeScreen = document.getElementById("home-screen");
-const quizScreen = document.getElementById("quiz-screen");
-const resultScreen = document.getElementById("result-screen");
+-- Tabloya okuma ve kayıt ekleme izni ver
+GRANT SELECT, INSERT ON public.leaderboard TO anon, authenticated;
 
-const startButton = document.getElementById("start-btn");
-const nextButton = document.getElementById("next-btn");
+-- Otomatik ID üretimi için izin ver
+GRANT USAGE, SELECT ON SEQUENCE public.leaderboard_id_seq TO anon, authenticated;
 
-// TESTİ BAŞLAT
-startButton.addEventListener("click", function() {
-    username = document.getElementById("username").value.trim();
+-- Herkes liderlik tablosunu görebilsin
+CREATE POLICY "Leaderboard is viewable by everyone"
+ON public.leaderboard
+FOR SELECT
+TO anon, authenticated
+USING (true);
 
-    if (username.length < 2) {
-        alert("Lütfen en az 2 karakterli bir isim gir!");
-        return;
-    }
+-- Herkes puan kaydı ekleyebilsin
+CREATE POLICY "Anyone can submit a score"
+ON public.leaderboard
+FOR INSERT
+TO anon, authenticated
+WITH CHECK (
+    char_length(trim(username)) BETWEEN 2 AND 20
+    AND score >= 0
+    AND total_questions > 0
+    AND score <= total_questions
+    AND percentage BETWEEN 0 AND 100
+);
 
-    homeScreen.style.display = "none";
-    quizScreen.style.display = "block";
 
-    showQuestion();
-});
+27 Kas 2026 Cum 23:53 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+ALTER TABLE public.leaderboard ENABLE ROW LEVEL SECURITY;
 
-// SORUYU GÖSTER
-function showQuestion() {
-    selectedAnswer = null;
-    nextButton.disabled = true;
+27 Kas 2026 Cum 23:50 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+CREATE TABLE public.leaderboard (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    username TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    total_questions INTEGER NOT NULL,
+    percentage INTEGER NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
 
-    const current = shuffledQuestions[currentQuestion];
+27 Kas 2026 Cum 23:49 tarihinde Batuhan Karacan <karacanb989@gmail.com> şunu yazdı:
+CREATE TABLE public.leaderboard (
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+    username TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    total_questions INTEGER NOT NULL,
+    percentage INTEGER NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
 
-    document.getElementById("question-number").textContent =
-        "Soru " + (currentQuestion + 1) + " / " + shuffledQuestions.length;
 
-    document.getElementById("question-text").textContent =
-        current.question;
-
-    const optionsContainer = document.getElementById("answer-options");
-    optionsContainer.innerHTML = "";
-
-    const shuffledOptions = shuffle(current.options);
-
-    shuffledOptions.forEach(function(option) {
-        const button = document.createElement("button");
-        button.textContent = option;
-
-        button.addEventListener("click", function() {
-            selectedAnswer = option;
-
-            optionsContainer.querySelectorAll("button").forEach(function(btn) {
-                btn.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-            nextButton.disabled = false;
-        });
-
-        optionsContainer.appendChild(button);
-    });
-}
-
-// SONRAKİ SORU
-nextButton.addEventListener("click", function() {
-    if (selectedAnswer === null) return;
-
-    const current = shuffledQuestions[currentQuestion];
-
-    userAnswers.push({
-        question: current.question,
-        selected: selectedAnswer,
-        correct: current.answer,
-        isCorrect: selectedAnswer === current.answer
-    });
-
-    if (selectedAnswer === current.answer) {
-        score++;
-    }
-
-    currentQuestion++;
-
-    if (currentQuestion < shuffledQuestions.length) {
-        showQuestion();
-    } else {
-        showResult();
-    }
-});
-
-// SONUÇLARI GÖSTER VE KAYDET
-async function showResult() {
-    quizScreen.style.display = "none";
-    resultScreen.style.display = "block";
-
-    const wrong = shuffledQuestions.length - score;
-    const percentage = Math.round(
-        (score / shuffledQuestions.length) * 100
-    );
-
-    document.getElementById("result-text").textContent =
-        username + ", testin tamamlandı!";
-
-    document.getElementById("correct-count").textContent = score;
-    document.getElementById("wrong-count").textContent = wrong;
-    document.getElementById("success-rate").textContent =
-        "%" + percentage;
-
-    const review = document.getElementById("answer-review");
-    review.innerHTML = "";
-
-    userAnswers.forEach(function(item, index) {
-        const answerBox = document.createElement("div");
-        answerBox.className = "answer-box";
-
-        const question = document.createElement("h4");
-        question.textContent = (index + 1) + ". " + item.question;
-
-        const userAnswer = document.createElement("p");
-        userAnswer.textContent = "Senin cevabın: " + item.selected;
-
-        const correctAnswer = document.createElement("p");
-        correctAnswer.textContent = item.isCorrect
-            ? "Doğru cevap!"
-            : "Doğru cevap: " + item.correct;
-
-        answerBox.appendChild(question);
-        answerBox.appendChild(userAnswer);
-        answerBox.appendChild(correctAnswer);
-
-        review.appendChild(answerBox);
-    });
-
-    let saveMessage = document.getElementById("save-message");
-
-    if (!saveMessage) {
-        saveMessage = document.createElement("p");
-        saveMessage.id = "save-message";
-        document.getElementById("result-text").after(saveMessage);
-    }
-
-    if (!supabaseClient) {
-        saveMessage.textContent = "Veritabanı bağlantısı kurulamadı.";
-        return;
-    }
-
-    saveMessage.textContent = "Puanın kaydediliyor...";
-
-    try {
-        const { error } = await supabaseClient
-            .from("leaderboard")
-            .insert([{
-                username: username,
-                score: score,
-                total_questions: shuffledQuestions.length,
-                percentage: percentage
-            }]);
-
-        if (error) {
-            console.error("Supabase kayıt hatası:", error);
-            saveMessage.textContent = "Puan kaydedilemedi: " + error.message;
-        } else {
-            saveMessage.textContent = "Puanın başarıyla kaydedildi!";
-        }
-
-    } catch (error) {
-        console.error("Bağlantı hatası:", error);
-        saveMessage.textContent = "Bağlantı hatası oluştu.";
-    }
-}
-
-// LİDERLİK TABLOSUNU YÜKLE
-async function loadLeaderboard() {
-    const list = document.getElementById("leaderboard-list");
-
-    if (!list) return;
-
-    if (!supabaseClient) {
-        list.textContent = "Veritabanı bağlantısı kurulamadı.";
-        return;
-    }
-
-    list.textContent = "Yükleniyor...";
-
-    try {
-        const { data, error } = await supabaseClient
-            .from("leaderboard")
-            .select("username, score, total_questions, percentage")
-            .order("score", { ascending: false })
-            .order("percentage", { ascending: false })
-            .limit(10);
-
-        if (error) {
-            console.error("Liderlik tablosu hatası:", error);
-            list.textContent = "Hata: " + error.message;
-            return;
-        }
-
-        list.innerHTML = "";
-
-        if (!data || data.length === 0) {
-            list.textContent = "Henüz katılımcı yok.";
-            return;
-        }
-
-        data.forEach(function(item, index) {
-            const row = document.createElement("div");
-            row.className = "leaderboard-row";
-
-            const rank = document.createElement("span");
-            rank.className = "leaderboard-rank";
-            rank.textContent = (index + 1) + ".";
-
-            const name = document.createElement("span");
-            name.className = "leaderboard-name";
-            name.textContent = item.username;
-
-            const points = document.createElement("span");
-            points.className = "leaderboard-points";
-            points.textContent =
-                item.score + "/" + item.total_questions +
-                " (%" + item.percentage + ")";
-
-            row.appendChild(rank);
-            row.appendChild(name);
-            row.appendChild(points);
-
-            list.appendChild(row);
-        });
-
-    } catch (error) {
-        console.error("Liderlik tablosu bağlantı hatası:", error);
-        list.textContent = "Bağlantı hatası oluştu.";
-    }
-}
-
-// SAYFA AÇILDIĞINDA LİDERLİK TABLOSUNU YÜKLE
-loadLeaderboard();
-
-// YENİLE BUTONU
-const refreshButton = document.getElementById("refresh-leaderboard");
-
-if (refreshButton) {
-    refreshButton.addEventListener("click", loadLeaderboard);
-}
+    
